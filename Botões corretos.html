@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel de Controle</title>
+  <!-- Ícones via Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #050505;
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 40px 20px;
+    }
+
+    /* Grid dos Botões */
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(6, 110px);
+      gap: 15px;
+      justify-content: center;
+      max-width: 800px;
+      width: 100%;
+    }
+
+    /* Ajuste para telas menores */
+    @media (max-width: 768px) {
+      .grid-container {
+        grid-template-columns: repeat(3, 110px);
+      }
+    }
+
+    /* Estilo dos Botões do Painel */
+    .btn-card {
+      width: 110px;
+      height: 110px;
+      background: linear-gradient(145deg, #0d111a, #05070a);
+      border: 2px solid #1a3b66;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5),
+                  inset 0 1px 1px rgba(255, 255, 255, 0.1);
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+
+    .btn-card:hover {
+      border-color: #2a5a9e;
+      transform: translateY(-2px);
+    }
+
+    .btn-card:active {
+      transform: translateY(0);
+    }
+
+    /* Moldura arredondada para o Ícone */
+    .btn-card i,
+    .btn-card .custom-icon {
+      font-size: 20px;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      border: 1.5px solid transparent;
+      background: rgba(255, 255, 255, 0.03);
+      transition: all 0.3s ease;
+    }
+
+    /* SVG dentro dos ícones customizados */
+    .btn-card .custom-icon svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Textos dos Botões */
+    .btn-card span {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #e0e0e0;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    /* Cores das Luzes/Estados com borda destacada no ícone */
+    .color-orange i,
+    .color-orange .custom-icon {
+      color: #ff9d3b;
+      border-color: rgba(255, 157, 59, 0.4);
+      box-shadow: 0 0 10px rgba(255, 157, 59, 0.2);
+      filter: drop-shadow(0 0 4px rgba(255, 157, 59, 0.5));
+    }
+
+    .color-green i,
+    .color-green .custom-icon {
+      color: #39e67f;
+      border-color: rgba(57, 230, 127, 0.4);
+      box-shadow: 0 0 10px rgba(57, 230, 127, 0.2);
+      filter: drop-shadow(0 0 4px rgba(57, 230, 127, 0.5));
+    }
+
+    /* Estado Desligado */
+    .btn-card.off i,
+    .btn-card.off .custom-icon {
+      color: #4a5568 !important;
+      border-color: rgba(74, 85, 104, 0.3) !important;
+      box-shadow: none !important;
+      filter: none !important;
+      background: transparent;
+    }
+
+    /* Botão Reset */
+    .reset-container {
+      margin-top: 40px;
+    }
+
+    .btn-reset {
+      background: transparent;
+      border: 2px solid #1a3b66;
+      color: #8a99ad;
+      padding: 8px 40px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-reset:hover {
+      border-color: #2a5a9e;
+      color: #ffffff;
+      box-shadow: 0 0 10px rgba(26, 59, 102, 0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Grid com os Botões -->
+  <div class="grid-container">
+    
+    <button class="btn-card color-orange" onclick="toggleState(this)">
+      <i class="fa-brands fa-usb"></i>
+      <span>USB</span>
+    </button>
+
+    <button class="btn-card color-green" onclick="toggleState(this)">
+      <i class="fa-solid fa-wifi"></i>
+      <span>WIFI</span>
+    </button>
+
+    <button class="btn-card color-orange" onclick="toggleState(this)">
+      <i class="fa-solid fa-book-reader"></i>
+      <span>LEITURA</span>
+    </button>
+
+    <!-- ÍCONE DE POLTRONA (Design Personalizado de Poltrona Rodoviária) -->
+    <button class="btn-card color-green" onclick="toggleState(this)">
+      <div class="custom-icon">
+        <svg viewBox="0 0 24 24">
+          <!-- Encosto de cabeça -->
+          <rect x="6" y="3" width="7" height="4" rx="1.5" />
+          <!-- Encosto reclinável -->
+          <path d="M7 7l-2 9h9" />
+          <!-- Assento -->
+          <rect x="5" y="16" width="13" height="3" rx="1.5" />
+          <!-- Apoio para braço -->
+          <path d="M8 12h8" />
+          <path d="M16 12v4" />
+          <!-- Base / Pé da poltrona -->
+          <path d="M8 19v3" />
+          <path d="M15 19v3" />
+        </svg>
+      </div>
+      <span>POLTRONAS</span>
+    </button>
+
+    <!-- ÍCONE DE CORREDOR -->
+    <button class="btn-card color-orange" onclick="toggleState(this)">
+      <div class="custom-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M9 22L11 3" />
+          <path d="M15 22L13 3" />
+          <line x1="12" y1="21" x2="12" y2="19" />
+          <line x1="12" y1="15" x2="12" y2="13" />
+          <line x1="12" y1="9" x2="12" y2="7" />
+          <path d="M3 19h5v-3H3z" />
+          <path d="M4 11h4v-3H4z" />
+          <path d="M16 19h5v-3h-5z" />
+          <path d="M16 11h4v-3h-4z" />
+        </svg>
+      </div>
+      <span>CORREDOR</span>
+    </button>
+
+    <button class="btn-card color-green" onclick="toggleState(this)">
+      <i class="fa-solid fa-lightbulb"></i>
+      <span>SALÃO</span>
+    </button>
+
+    <button class="btn-card color-orange" onclick="toggleState(this)">
+      <i class="fa-solid fa-moon"></i>
+      <span>LUZ NOT.</span>
+    </button>
+
+    <button class="btn-card color-green" onclick="toggleState(this)">
+      <i class="fa-solid fa-restroom"></i>
+      <span>BANHEIRO</span>
+    </button>
+
+    <button class="btn-card color-orange" onclick="toggleState(this)">
+      <i class="fa-solid fa-fan"></i>
+      <span>VENT. 1</span>
+    </button>
+
+    <button class="btn-card color-green" onclick="toggleState(this)">
+      <i class="fa-solid fa-fan"></i>
+      <span>VENT. 2</span>
+    </button>
+
+    <!-- ÍCONE DE GELADEIRA -->
+    <button class="btn-card color-orange" onclick="toggleState(this)">
+      <div class="custom-icon">
+        <svg viewBox="0 0 24 24">
+          <rect x="5" y="2" width="14" height="20" rx="2" />
+          <line x1="5" y1="9" x2="19" y2="9" />
+          <line x1="8" y1="5" x2="8" y2="7" />
+          <line x1="8" y1="12" x2="8" y2="16" />
+        </svg>
+      </div>
+      <span>GELADEIRA</span>
+    </button>
+
+  </div>
+
+  <!-- Botão Reset -->
+  <div class="reset-container">
+    <button class="btn-reset" onclick="resetAll()">RESET</button>
+  </div>
+
+  <script>
+    function toggleState(button) {
+      button.classList.toggle('off');
+    }
+
+    function resetAll() {
+      const buttons = document.querySelectorAll('.btn-card');
+      buttons.forEach(btn => btn.classList.add('off'));
+    }
+  </script>
+
+</body>
+</html>
